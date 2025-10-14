@@ -10,8 +10,13 @@ server:
         ignoreCertError: false
         backend:
           - path: /sap
-            url: ""
-            destination: GATEWAY_BERAIN
+            url: http://93.112.9.44:8060/
+            destination: DEV_BRN_786
+          - url: http://93.112.9.44:8060/
+            client: '786'
+            authenticationType: BasicAuthentication
+            destination: DEV_BRN_786
+            path: /sap/opu/odata/sap/ZTM_FLEET_VOR_SRV/
         ui5:
           path:
             - /resources
