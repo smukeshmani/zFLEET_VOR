@@ -1,0 +1,154 @@
+<mvc:View controllerName="vor.zfleet.controller.VOR" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>title}">
+					<content>
+						<VBox class="sapUiSmallMargin">
+							<f:SimpleForm id="mainForm1" editable="true" layout="ResponsiveGridLayout" title="Vehicle Details" labelSpanXL="4" labelSpanL="4"
+								labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2"
+								columnsL="2" columnsM="1" singleContainerFullSize="false">
+								<f:content>
+									<core:Title text=" "/>
+									<Label text="Truck ID"/>
+									<Input id="idTruckId" value="{/truckId}" submit="onSubmit"/>
+									<!--<Text id="idTruckId" text="{/truckId}"/>-->
+									<Label text="Employee ID"/>
+									<Input id="ID" value="{/empId}" submit="onSubmit"/>
+									<Label text="Employee Name"/>
+									<Text id="idName" text="{/eName}"/>
+									<Label text="Description"/>
+									<Text id="idDescription" text="{/truckDescr}"/>
+									<Label text="Owner"/>
+									<Text id="idOwner" text="{/category}"/>
+									<Text id="idcat" visible="false" text="{/eqtyp}"/>
+									<Label text="Assignment"/>
+									<Text id="idAssignment" text="{/assignment}"/>
+									<Label text="Plate Number"/>
+									<Text id="idPlateEn" text="{/plateNumber}"/>
+									<Label text="Plate Number Arabic"/>
+									<Text id="idPlateAr" text="{/plateNumberAr}"/>
+									<core:Title text=" "/>
+									<Label text="Driver Sales office"/>
+									<Text id="idSalesOffice" text="{/salesoffice}"/>
+									<Label text="Location"/>
+									<Text id="idLocation" text="{/location}"/>
+									<Label text="Company"/>
+									<Text id="idCompany" text="{/company}"/>
+									<Label text="Cost Center"/>
+									<Text id="idCostCenter" text="{/costcenter}"/>
+									<Label text="Cost Center Description"/>
+									<Text id="idCostCenterDescr" text="{/ccdescription}"/>
+									<Label text="Chasis Number"/>
+									<Text id="idChasis" text="{/chasis}"/>
+									<Label text="Driver contact number"/>
+									<Text id="idDriverContact" text="{/drivercontact}"/>
+									<Label text="Additional Driver contact number"/>
+									<Input id="idAdditionalDriverContact" type="Number"/>
+								</f:content>
+							</f:SimpleForm>
+							<f:SimpleForm id="mainForm2" editable="true" layout="ResponsiveGridLayout" title="Issue Details" labelSpanXL="4" labelSpanL="4"
+								labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2"
+								columnsL="2" columnsM="1" singleContainerFullSize="false">
+								<f:content>
+									<core:Title text=" "/>
+									<Label text="Issue Type"/>
+									<ComboBox id="CB" items="{ path: '/vorIssueSet', sorter: { path: 'Ztype' } }" selectionChange="onChange">
+										<core:ListItem key="{Ztype}" text="{ZtypeDescr}"/>
+									</ComboBox>
+									<Label text="Issue Sub Type"/>
+									<!--<ComboBox id="CB_1" items="{ path: '/vorSubIssueSet', sorter: { path: 'ZsubType' } }" selectionChange="onChange">-->
+									<ComboBox id="CB_1"  items="{namedmodel>/}">
+										<core:ListItem key="{namedmodel>ZsubType}" text="{namedmodel>ZsubTypeDescr}"/>
+									</ComboBox>
+									<Label id="Date2" text=" Incident Date"/>
+									<DatePicker id="DP2" valueFormat="yyyy-MM-dd" placeholder="Enter Date" class="sapUiSmallMarginBottom"/>
+									<Label id="Time2" text=" IncidentTime "/>
+									<TimePicker id="TP2" displayFormat="HH:mm:ss" placeholder="Enter Time"/>
+									<!--<Label></Label>-->
+									<Label id="Driver" visible="false" text="Driver Health Condition "/>
+									<ComboBox id="CB1" visible="false" items="{ path: '/DriverSet', sorter: { path: 'Ztype' } }">
+										<core:ListItem key="{Ztype}" text="{ZtypeDescr}"/>
+									</ComboBox>
+									<!--<core:Title text=" "/>-->
+									<Label id="Goods" visible="false" text="Goods Status"/>
+									<ComboBox id="CB2" visible="false" items="{ path: '/goodsSet', sorter: { path: 'Ztype' } }">
+										<core:ListItem key="{Ztype}" text="{ZtypeDescr}"/>
+									</ComboBox>
+									<Label></Label>
+									<Button text="Submit Notification" type="Accept" press="onSaveNotif"/>
+								</f:content>
+							</f:SimpleForm>
+							<!--	<f:SimpleForm id="accident" editable="true" layout="ResponsiveGridLayout" title="Issue Details" visible="false" labelSpanXL="4" labelSpanL="4"-->
+							<!--	labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2"-->
+							<!--	columnsL="2" columnsM="1" singleContainerFullSize="false">-->
+							<!--	<f:content>-->
+							<!--		<core:Title text=" "/>-->
+							<!--		<Label text="Driver Health Condition "/>-->
+							<!--		<ComboBox id="CB1" items="{ path: '/DriverSet', sorter: { path: 'Ztype' } }" >-->
+							<!--		<core:ListItem key="{Ztype}" text="{ZtypeDescr}"/>-->
+							<!--	</ComboBox>-->
+							<!--	<core:Title text=" "/>-->
+							<!--		<Label text="Goods Status"/>-->
+							<!--		<ComboBox id="CB2" items="{ path: '/goodsSet', sorter: { path: 'Ztype' } }" >-->
+							<!--		<core:ListItem key="{Ztype}" text="{ZtypeDescr}"/>-->
+							<!--	</ComboBox>-->
+							<!--	</f:content>-->
+							<!--</f:SimpleForm>-->
+							<f:SimpleForm id="mainFormAtt" editable="true" layout="ResponsiveGridLayout" title="Attachments" labelSpanXL="4" labelSpanL="4"
+								labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2"
+								columnsL="2" columnsM="1" singleContainerFullSize="false">
+								<f:content>
+									<core:Title text=" "/>
+									<Label text="Attachment 1"/>
+									<u:FileUploader id="idfront1" width="100%" tooltip="Front Picture 1" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveFront1" press="onSaveFront1"></Button>
+									<Label text="Attachment 2"/>
+									<u:FileUploader id="idfront2" width="100%" tooltip="Front Picture 2" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveFront2" press="onSaveFront1"></Button>
+									<Label text="Attachment 3"/>
+									<u:FileUploader id="idback1" width="100%" tooltip="Back Picture 1" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveBack1" press="onSaveBack1"></Button>
+									<Label text="Attachment 4"/>
+									<u:FileUploader id="idback2" width="100%" tooltip="Back Picture 2" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveBack2" press="onSaveBack1"></Button>
+									<Label text="Attachment 5"/>
+									<u:FileUploader id="idRight1" width="100%" tooltip="Right Picture 1" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveRight1" press="onSaveFront1"></Button>
+									<Label text="Attachment 6"/>
+									<u:FileUploader id="idRight2" width="100%" tooltip="Right Picture 2" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveLeft2" press="onSaveFront1"></Button>
+									<core:Title text=" "/>
+									<Label text="Attachment 7"/>
+									<u:FileUploader id="idLeft1" width="100%" tooltip="Left Picture 1" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveLeft3" press="onSaveFront1"></Button>
+									<Label text="Attachment 8"/>
+									<u:FileUploader id="idLeft2" width="100%" tooltip="Left Picture 2" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveAdd1" press="onSaveFront1"></Button>
+									<Label text="Attachment 9"/>
+									<u:FileUploader id="idAdd1" width="100%" tooltip="additional picture" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveAdd3" press="onSaveFront1"></Button>
+									<Label text="Attachment 10"/>
+									<u:FileUploader id="idAdd2" width="100%" tooltip="Additional Picture 2" style="Emphasized" placeholder="Choose a file for Upload..."/>
+									<Button text="Upload" id="onSaveAdd2" press="onSaveFront1"></Button>
+								</f:content>
+							</f:SimpleForm>
+						</VBox>
+					</content>
+					<footer>
+						<!--<Bar>-->
+						<!--	<contentRight>-->
+						<!--		<ToolbarSpacer/>-->
+						<!--<Button press="onPrint" text="Print" icon="sap-icon://print" type="Emphasized"/>-->
+						<!--		<Button text="Submit" type="Accept" press="onSave"/>-->
+						<!--		<Button text="Clear" type="Reject" press="onReject"/>-->
+						<!--	</contentRight>-->
+						<!-- sap.ui.core.Control -->
+						<!--</Bar>-->
+					</footer>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>
